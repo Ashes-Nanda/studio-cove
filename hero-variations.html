@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Studio Cove — Work hero variations</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap" />
+<style>
+  :root { --paper:#fdfcfb; --ink:#1a1a1a; --accent:#7d8471; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Inter,sans-serif; background:#e9e7e3; color:var(--ink); }
+  a { color:inherit; text-decoration:none; }
+  .mono { font-family:"JetBrains Mono",monospace; font-size:10px; text-transform:uppercase; letter-spacing:.3em; }
+  .display { font-family:"Playfair Display",serif; font-style:italic; letter-spacing:-.04em; line-height:.85; }
+  video { display:block; object-fit:cover; }
+
+  /* page chrome */
+  header.intro { max-width:1200px; margin:0 auto; padding:56px 24px 32px; }
+  header.intro h1 { font-family:"Playfair Display",serif; font-style:italic; font-size:44px; }
+  header.intro p { margin-top:10px; color:#555; max-width:640px; line-height:1.5; }
+  header.intro nav { margin-top:20px; display:flex; gap:20px; }
+  header.intro nav a { border-bottom:1px solid var(--accent); padding-bottom:2px; }
+  .option { max-width:1200px; margin:0 auto 64px; padding:0 24px; }
+  .label { display:flex; justify-content:space-between; align-items:baseline; padding:0 0 12px; gap:16px; flex-wrap:wrap; }
+  .label h2 { font-size:18px; font-weight:500; }
+  .label span { color:#666; font-size:14px; }
+  .frame { position:relative; height:min(720px, 80vh); overflow:hidden; border-radius:10px; box-shadow:0 24px 60px rgba(0,0,0,.18); }
+
+  /* mock site nav */
+  .nav { position:absolute; inset:0 0 auto 0; z-index:5; display:flex; justify-content:space-between; align-items:center; padding:14px 24px; font-size:11px; text-transform:uppercase; letter-spacing:.2em; font-weight:500; }
+  .nav .links { display:flex; gap:40px; }
+  .nav img { height:24px; }
+  .nav.light { color:var(--paper); }
+  .nav.dark img { filter:invert(1); }
+
+  /* A — full-bleed film */
+  .a { background:var(--ink); color:var(--paper); display:flex; align-items:flex-end; padding:0 56px 48px; }
+  .a video { position:absolute; inset:0; width:100%; height:100%; }
+  .a::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(26,26,26,.85), rgba(26,26,26,.15) 55%, transparent); }
+  .a .content { position:relative; z-index:2; width:100%; display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; }
+  .a .mono { color:rgba(253,252,251,.7); margin-bottom:20px; }
+  .a .display { font-size:clamp(64px, 11vw, 150px); }
+  .a .jump { display:flex; gap:32px; letter-spacing:.2em; color:rgba(253,252,251,.85); }
+
+  /* B — reel strip */
+  .b { background:var(--paper); padding:92px 56px 0; display:flex; flex-direction:column; }
+  .b .top { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:36px; }
+  .b .display { font-size:clamp(56px, 9vw, 128px); }
+  .b .mono { color:var(--accent); padding-bottom:12px; }
+  .b .reels { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; }
+  .b .reels video { width:100%; aspect-ratio:9/16; border-radius:12px; }
+  .b .reels video:nth-child(even) { transform:translateY(40px); }
+
+  /* C — brand index */
+  .c { background:var(--ink); color:var(--paper); display:grid; grid-template-columns:5fr 7fr; gap:48px; align-items:center; padding:80px 56px 40px; }
+  .c .mono { color:var(--accent); margin-bottom:28px; }
+  .c .display { font-size:clamp(52px, 6.5vw, 96px); margin-bottom:32px; }
+  .c ul { list-style:none; display:flex; flex-wrap:wrap; gap:6px 14px; font-family:"Playfair Display",serif; font-style:italic; font-size:22px; color:rgba(253,252,251,.5); }
+  .c li:not(:last-child)::after { content:" /"; color:var(--accent); font-style:normal; }
+  .c video { width:100%; aspect-ratio:4/3; border-radius:2px; }
+
+  .note { margin-top:12px; color:#555; font-size:14px; line-height:1.5; }
+  .note b { color:var(--ink); font-weight:500; }
+
+  @media (max-width:760px) {
+    .nav .links { gap:14px; font-size:9px; letter-spacing:.1em; }
+    .a, .b, .c { padding-left:20px; padding-right:20px; }
+    .b .reels { grid-template-columns:repeat(3,1fr); }
+    .b .reels video:nth-child(n+4) { display:none; }
+    .c { grid-template-columns:1fr; gap:28px; }
+    .frame { height:auto; min-height:640px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="intro">
+  <p class="mono" style="color:var(--accent)">[ Studio Cove — Work page ]</p>
+  <h1>Three ways to open the Archive.</h1>
+  <p>Each frame below shows how the top of studiocove.info/work would look, using the real Kirana film and reels. Videos play muted on loop, as they would on the site.</p>
+  <nav><a href="#a">A · Full-bleed film</a><a href="#b">B · Reel strip</a><a href="#c">C · Brand index</a></nav>
+</header>
+
+<section class="option" id="a">
+  <div class="label"><h2>A · Full-bleed film</h2><span>Cinematic. Matches the homepage hero.</span></div>
+  <div class="frame a">
+    <div class="nav light"><img src="public/assets/cove-guidelines-10.png" alt="Studio Cove" /><div class="links"><span>Work</span><span>Studio</span><span>Services</span><span>Waitlist</span></div></div>
+    <video src="public/assets/kirana-hero.mp4" poster="public/assets/kirana-hero.webp" autoplay muted loop playsinline></video>
+    <div class="content">
+      <div>
+        <p class="mono">[ Index / 2023 — 2026 ]</p>
+        <h3 class="display">The Archive.</h3>
+      </div>
+      <div class="jump mono"><span>12 Films ↓</span><span>63 Stills ↓</span></div>
+    </div>
+  </div>
+  <p class="note"><b>Good for:</b> a big first impression that echoes the homepage. <b>Trade-off:</b> it leads with one client's film, and the nav has to switch to light text on this page.</p>
+</section>
+
+<section class="option" id="b">
+  <div class="label"><h2>B · Reel strip</h2><span>Shows the range in one glance. Recommended.</span></div>
+  <div class="frame b">
+    <div class="nav dark"><img src="public/assets/cove-guidelines-10.png" alt="Studio Cove" /><div class="links"><span>Work</span><span>Studio</span><span>Services</span><span>Waitlist</span></div></div>
+    <div class="top">
+      <h3 class="display">The Archive.</h3>
+      <p class="mono">[ Index / 2023 — 2026 ]</p>
+    </div>
+    <div class="reels">
+      <video src="public/assets/reels/dare-to-steal.mp4" poster="public/assets/reels/dare-to-steal.webp" autoplay muted loop playsinline></video>
+      <video src="public/assets/reels/kirik-06.mp4" poster="public/assets/reels/kirik-06.webp" autoplay muted loop playsinline></video>
+      <video src="public/assets/reels/janot-event-reel.mp4" poster="public/assets/reels/janot-event-reel.webp" autoplay muted loop playsinline></video>
+      <video src="public/assets/reels/wordcraft-01.mp4" poster="public/assets/reels/wordcraft-01.webp" autoplay muted loop playsinline></video>
+      <video src="public/assets/reels/janot-02.mp4" poster="public/assets/reels/janot-02.webp" autoplay muted loop playsinline></video>
+    </div>
+  </div>
+  <p class="note"><b>Good for:</b> showing five clients' work before anyone scrolls, and it leads naturally into the reels section. <b>Trade-off:</b> five videos load at once, heavier than one.</p>
+</section>
+
+<section class="option" id="c">
+  <div class="label"><h2>C · Brand index</h2><span>Quiet and editorial. Puts the client list first.</span></div>
+  <div class="frame c">
+    <div class="nav light"><img src="public/assets/cove-guidelines-10.png" alt="Studio Cove" /><div class="links"><span>Work</span><span>Studio</span><span>Services</span><span>Waitlist</span></div></div>
+    <div>
+      <p class="mono">[ Index / 2023 — 2026 ]</p>
+      <h3 class="display">The Archive.</h3>
+      <ul><li>Kirik</li><li>Molly's</li><li>Chinita</li><li>Janot</li><li>Toscano</li><li>Candles</li><li>Pickwick</li><li>House of Kalpa</li><li>Raj Diamonds</li><li>TFB</li></ul>
+    </div>
+    <video src="public/assets/kirana-hero.mp4" poster="public/assets/kirana-hero.webp" autoplay muted loop playsinline></video>
+  </div>
+  <p class="note"><b>Good for:</b> name-dropping the client roster up front. <b>Trade-off:</b> least visual of the three, and the nav needs light text here too.</p>
+</section>
+
+</body>
+</html>
