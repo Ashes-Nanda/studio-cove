@@ -3,7 +3,7 @@ import { LazyVideo } from "@/components/ui/lazy-video";
 
 // Files live in /public/assets/reels/<name>.mp4 with a matching <name>.webp poster.
 // Vertical reels run in the hero; landscape films in the Motion section.
-const verticalReels = ["dare-to-steal", "kirik-06", "janot-event-reel", "wordcraft-01", "janot-02"];
+const verticalReels = ["dare-to-steal", "dysko-08", "janot-event-reel", "wordcraft-01", "janot-02"];
 // First landscape reel is the featured film and spans the full row.
 const landscapeReels = [
   "broker-w-subs",
