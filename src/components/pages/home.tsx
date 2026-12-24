@@ -13,7 +13,7 @@ const mollysVideo = "/assets/mollys.mp4";
 const brandingImg = "/assets/branding.webp";
 const campaignsImg = "/assets/campaigns.webp";
 const socialMediaImg = "/assets/socialmedia.webp";
-const productionImg = "/assets/production.webp";
+const productionImg = "/assets/production-family.webp";
 
 // Collage shapes, sized for phones / tablets+ / wide screens.
 const P = "w-14 h-[72px] md:w-28 md:h-36 xl:w-36 xl:h-48";
@@ -38,6 +38,8 @@ const collage: [string, number, number, string, number, boolean?][] = [
   ["work/cocktail-pour.webp", 21, 88, S, 0.5],
   ["dysko-room.jpg", 41, 2, S, 1],
   ["work/lavender-burger.webp", 52, 13, S, 2.5, true],
+  ["collage/moving-in.webp", 34, 66, P, 1.5],
+  ["collage/family-gift.webp", 58, 76, P, 3, true],
   ["collage/kirik-yellow.webp", 40, 80, P, 2, true],
   ["work/fnb-friends.webp", 54, 90, P, 1.5],
   ["chinita-chef.jpg", 66, 4, P, 3],
@@ -179,6 +181,8 @@ export function HomeContent() {
             description: "Photography, film, studio, and stories told in the real world.",
             image: productionImg,
             icon: <FaCamera size={16} className="text-white" />,
+            activeBackgroundSize: "cover",
+            activeBackgroundPosition: "center 25%",
           },
           {
             title: "Campaigns",
